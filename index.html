@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  color: white;
+  text-align: center;
+  background: url('foto2.jpg') center/cover no-repeat fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  top: 0;
+  left: 0;
+}
+
+/* COVER */
+#cover {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: black;
+}
+
+button {
+  padding: 12px 25px;
+  background: gold;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+/* ISI */
+#isi {
+  display: none;
+  position: relative;
+  z-index: 1;
+  padding: 30px;
+}
+
+/* ANIMASI FADE */
+.fade {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SLIDER */
+.slider {
+  max-width: 400px;
+  height: 250px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.slides {
+  height: 300%;
+  animation: slideY 12s infinite ease-in-out;
+}
+
+.slides img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+@keyframes slideY {
+  0% { transform: translateY(0); }
+  33% { transform: translateY(-100%); }
+  66% { transform: translateY(-200%); }
+  100% { transform: translateY(0); }
+}
+
+/* CARD */
+.card {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 20px;
+  max-width: 400px;
+}
+
+/* COUNTDOWN */
+#countdown {
+  font-size: 20px;
+  margin-top: 10px;
+  color: gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <h2>The Wedding Of</h2>
+  <h1>Rizky & Aisyah</h1>
+  <p>Kepada:</p>
+  <h3 id="namaTamu"></h3>
+  <button onclick="buka()">Buka Undangan</button>
+</div>
+
+<!-- ISI -->
+<div id="isi">
+
+  <h1 class="fade">Rizky & Aisyah</h1>
+  <p class="fade">Minggu, 12 Desember 2026</p>
+
+  <div id="countdown"></div>
+
+  <!-- SLIDER -->
+  <div class="slider fade">
+    <div class="slides">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h2>Akad Nikah</h2>
+    <p>Pukul 09.00 WIB</p>
+
+    <h2>Resepsi</h2>
+    <p>Pukul 11.00 WIB</p>
+  </div>
+
+  <div class="card fade">
+    <h2>Lokasi</h2>
+    <a href="https://maps.google.com" style="color:gold;">Buka Maps</a>
+  </div>
+
+  <div class="card fade">
+    <h2>Konfirmasi</h2>
+    <a href="https://wa.me/6281234567890" style="color:gold;">WhatsApp</a>
+  </div>
+
+</div>
+
+<!-- MUSIK -->
+<audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// buka
+function buka(){
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("isi").style.display = "block";
+  document.getElementById("musik").play();
+}
+
+// nama tamu
+const urlParams = new URLSearchParams(window.location.search);
+const nama = urlParams.get('to');
+document.getElementById("namaTamu").innerText = nama || "Tamu Undangan";
+
+// countdown
+var countDownDate = new Date("Dec 12, 2026 09:00:00").getTime();
+
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var d = Math.floor(distance / (1000*60*60*24));
+  var h = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+  var m = Math.floor((distance % (1000*60*60))/(1000*60));
+  var s = Math.floor((distance % (1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+  d + " Hari " + h + " Jam " + m + " Menit " + s + " Detik";
+
+}, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Generator Undangan</title>
+</head>
+
+<body style="font-family:Arial; padding:20px;">
+
+<h2>Generator Link Undangan</h2>
+
+<p>Masukkan daftar nama (1 baris 1 nama):</p>
+
+<textarea id="namaList" rows="10" cols="40"></textarea>
+<br><br>
+
+<button onclick="generate()">Generate Link</button>
+
+<h3>Hasil:</h3>
+<textarea id="hasil" rows="15" cols="60"></textarea>
+
+<script>
+function generate(){
+  let baseLink = "https://namakamu.github.io/undangan/index.html?to=";
+  let list = document.getElementById("namaList").value.split("\\n");
+
+  let hasil = "";
+
+  list.forEach(nama => {
+    if(nama.trim() !== ""){
+      let encoded = encodeURIComponent(nama);
+      hasil += baseLink + encoded + "\\n";
+    }
+  });
+
+  document.getElementById("hasil").value = hasil;
+}
+</script>
+
+</body>
+</html>
